@@ -18,9 +18,14 @@ Public Class Form1
         End Get
     End Property
 
-    ' 旧版の保存先候補(実行ファイル横と作業ディレクトリ)
+    ' 旧版の保存先候補(実行ファイル横、作業ディレクトリ、旧製品名のインストール先)
     Private Shared Function LegacySaveFilePaths() As String()
-        Return {Path.Combine(AppContext.BaseDirectory, SaveFileName), Path.Combine(Environment.CurrentDirectory, SaveFileName)}
+        Return {
+            Path.Combine(AppContext.BaseDirectory, SaveFileName),
+            Path.Combine(Environment.CurrentDirectory, SaveFileName),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName)
+        }
     End Function
 
     ' 旧版のtimer_data.csvが実行ファイル横などにあれば%AppData%配下へ移行する

@@ -187,7 +187,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:ヘブバンライフタイマー(公開版)"
         "ProductCode" = "8:{3B9B8E41-5B96-4488-AA58-3384D44CA697}"
-        "PackageCode" = "8:{8C31CC8F-14A9-4988-83B0-1DFA9735C098}"
+        "PackageCode" = "8:{430EC30F-43E5-4E80-80FC-97FB3825E3FE}"
         "UpgradeCode" = "8:{208D5EEB-D7FA-4978-9978-DD1E5E7288B6}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
