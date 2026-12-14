@@ -157,7 +157,7 @@
                         {
                             "{9EF0B969-E518-4E46-987F-47570745A589}:_5315472B115D4A9B8C681F648A49A74C"
                             {
-                            "Name" = "8:ヘブバンライフタイマー"
+                            "Name" = "8:ヘブバンライフタイマー(公開版)"
                             "AlwaysCreate" = "11:FALSE"
                             "Condition" = "8:"
                             "Transitive" = "11:FALSE"
@@ -185,20 +185,20 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:ヘブバンライフタイマー"
-        "ProductCode" = "8:{83BE1B31-1404-4F86-A5E3-A0D068A52B8C}"
-        "PackageCode" = "8:{8C31CC8F-14A9-4988-83B0-1DFA9735C098}"
+        "ProductName" = "8:ヘブバンライフタイマー(公開版)"
+        "ProductCode" = "8:{3B9B8E41-5B96-4488-AA58-3384D44CA697}"
+        "PackageCode" = "8:{430EC30F-43E5-4E80-80FC-97FB3825E3FE}"
         "UpgradeCode" = "8:{208D5EEB-D7FA-4978-9978-DD1E5E7288B6}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.0.0"
+        "ProductVersion" = "8:1.0.1"
         "Manufacturer" = "8:大狼ユタ"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
-        "Title" = "8:ヘブバンライフタイマー インストーラー"
+        "Title" = "8:ヘブバンライフタイマー(公開版) インストーラー"
         "Subject" = "8:"
         "ARPCONTACT" = "8:大狼ユタ"
         "Keywords" = "8:"
@@ -309,7 +309,7 @@
         {
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_DEA567F38BF144F98018472BCE120A2F"
             {
-            "Name" = "8:ヘブバンライフタイマー"
+            "Name" = "8:ヘブバンライフタイマー(公開版)"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"

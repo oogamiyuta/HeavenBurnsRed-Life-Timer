@@ -1,5 +1,6 @@
 ﻿Imports System.Drawing.Drawing2D
 Imports System.IO
+Imports Microsoft.Win32
 Imports System.Speech.Synthesis ' テキスト読み上げ用
 
 
@@ -8,8 +9,67 @@ Public Class Form1
     Private remainingTime As Integer
     ' 音声合成のためのSpeechSynthesizer
     Private ReadOnly synthesizer As New SpeechSynthesizer()
-    ' 保存ファイルのパス
-    Private Const SaveFilePath As String = "timer_data.csv"
+    ' 保存ファイル名
+    Private Const SaveFileName As String = "timer_data.csv"
+
+    ' 保存先(%AppData%配下のアプリ用フォルダ。Program Files配下にインストールされても標準ユーザーで保存できる)
+    Private Shared ReadOnly Property SaveFilePath As String
+        Get
+            Return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "大狼ユタ", "ヘブバンライフタイマー(公開版)", SaveFileName)
+        End Get
+    End Property
+
+    ' 旧版の保存先候補(実行ファイル横、作業ディレクトリ、旧製品名のインストール先)
+    Private Shared Function LegacySaveFilePaths() As String()
+        Dim paths As New List(Of String) From {
+            Path.Combine(AppContext.BaseDirectory, SaveFileName),
+            Path.Combine(Environment.CurrentDirectory, SaveFileName),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName)
+        }
+        ' 旧版を既定以外のフォルダへインストールしていた場合に備え、
+        ' アンインストール情報に残る旧製品名のInstallLocationも候補に加える
+        For Each hive In {RegistryHive.LocalMachine, RegistryHive.CurrentUser}
+            For Each view In {RegistryView.Registry64, RegistryView.Registry32}
+                Try
+                    Using baseKey = RegistryKey.OpenBaseKey(hive, view),
+                          uninstallKey = baseKey.OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
+                        If uninstallKey Is Nothing Then Continue For
+                        For Each subKeyName In uninstallKey.GetSubKeyNames()
+                            Using productKey = uninstallKey.OpenSubKey(subKeyName)
+                                If productKey Is Nothing Then Continue For
+                                If String.Equals(TryCast(productKey.GetValue("DisplayName"), String), "ヘブバンライフタイマー", StringComparison.Ordinal) Then
+                                    Dim installLocation = TryCast(productKey.GetValue("InstallLocation"), String)
+                                    If Not String.IsNullOrWhiteSpace(installLocation) Then
+                                        paths.Add(Path.Combine(installLocation, SaveFileName))
+                                    End If
+                                End If
+                            End Using
+                        Next
+                    End Using
+                Catch
+                    ' レジストリが読めなくても他の候補で移行を試みる
+                End Try
+            Next
+        Next
+        Return paths.ToArray()
+    End Function
+
+    ' 旧版のtimer_data.csvが実行ファイル横などにあれば%AppData%配下へ移行する
+    Private Shared Sub MigrateLegacySaveFile()
+        Try
+            If File.Exists(SaveFilePath) Then Return
+            For Each legacyPath In LegacySaveFilePaths()
+                If Not String.Equals(Path.GetFullPath(legacyPath), Path.GetFullPath(SaveFilePath), StringComparison.OrdinalIgnoreCase) AndAlso File.Exists(legacyPath) Then
+                    Directory.CreateDirectory(Path.GetDirectoryName(SaveFilePath))
+                    File.Copy(legacyPath, SaveFilePath)
+                    Return
+                End If
+            Next
+        Catch
+            ' 移行に失敗しても起動は続ける(読み込み側で旧パスへフォールバックする)
+        End Try
+    End Sub
     ' フォームロード時の初期設定
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblTimer.Text = "00:00:00"
@@ -25,6 +85,7 @@ Public Class Form1
     Private Sub SaveTimerData()
         Try
             Dim currentTime As DateTime = DateTime.Now
+            Directory.CreateDirectory(Path.GetDirectoryName(SaveFilePath))
             Using writer As New StreamWriter(SaveFilePath)
                 writer.WriteLine($"{remainingTime},{currentTime:O},{Life.Value}") ' Life.Valueも保存
             End Using
@@ -35,9 +96,19 @@ Public Class Form1
 
     ' データを読み込み
     Private Sub LoadTimerData()
-        If File.Exists(SaveFilePath) Then
+        MigrateLegacySaveFile()
+        Dim loadPath As String = SaveFilePath
+        If Not File.Exists(loadPath) Then
+            For Each legacyPath In LegacySaveFilePaths()
+                If File.Exists(legacyPath) Then
+                    loadPath = legacyPath
+                    Exit For
+                End If
+            Next
+        End If
+        If File.Exists(loadPath) Then
             Try
-                Using reader As New StreamReader(SaveFilePath)
+                Using reader As New StreamReader(loadPath)
                     Dim line As String = reader.ReadLine()
                     If Not String.IsNullOrEmpty(line) Then
                         Dim parts As String() = line.Split(","c)
