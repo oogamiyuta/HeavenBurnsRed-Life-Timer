@@ -44,6 +44,14 @@
             "PrerequisitesLocation" = "2:1"
             "Url" = "8:"
             "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.NetCore.DesktopRuntime.10.0.x64"
+                    {
+                    "Name" = "8:.NET デスクトップ ランタイム 10.0 (x64)"
+                    "ProductCode" = "8:Microsoft.NetCore.DesktopRuntime.10.0.x64"
+                    }
+                }
             }
         }
         "Release"
@@ -70,10 +78,10 @@
             "ComponentsUrl" = "8:"
                 "Items"
                 {
-                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.NetCore.DesktopRuntime.11.0.x64"
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.NetCore.DesktopRuntime.10.0.x64"
                     {
-                    "Name" = "8:.NET デスクトップ ランタイム 11.0.1 (x64)"
-                    "ProductCode" = "8:Microsoft.NetCore.DesktopRuntime.11.0.x64"
+                    "Name" = "8:.NET デスクトップ ランタイム 10.0 (x64)"
+                    "ProductCode" = "8:Microsoft.NetCore.DesktopRuntime.10.0.x64"
                     }
                 }
             }
@@ -186,15 +194,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:ヘブバンライフタイマー(公開版)"
-        "ProductCode" = "8:{3B9B8E41-5B96-4488-AA58-3384D44CA697}"
-        "PackageCode" = "8:{430EC30F-43E5-4E80-80FC-97FB3825E3FE}"
+        "ProductCode" = "8:{055C8DEC-BFDD-4187-BEA4-FD76977563D7}"
+        "PackageCode" = "8:{843A1CAB-87D9-4FCE-A9D9-87B960749470}"
         "UpgradeCode" = "8:{208D5EEB-D7FA-4978-9978-DD1E5E7288B6}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:1.0.1"
+        "ProductVersion" = "8:1.0.2"
         "Manufacturer" = "8:大狼ユタ"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -722,7 +730,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_ABDC7ADAFABE448DB3B956E07470D7D7"
             {
-            "SourcePath" = "8:..\\ヘブバンスタミナタイマー\\bin\\Release\\net11.0-windows\\publish\\win-x64\\ヘブバンライフタイマー.exe"
+            "SourcePath" = "8:..\\ヘブバンスタミナタイマー\\bin\\Release\\net10.0-windows\\publish\\win-x64\\ヘブバンライフタイマー.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_6B8ECB36841D4561A7841A627008DB0A"
