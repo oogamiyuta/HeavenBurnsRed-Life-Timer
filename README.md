@@ -27,4 +27,6 @@
 
 ## ライセンス
 
-このプロジェクトはMITライセンスの下で提供されています。詳細は `LICENSE` ファイルをご覧ください。
+Copyright (c) 大狼ユタ (oogamiyuta)
+
+このプロジェクトはApache License 2.0の下で提供されています。詳細は [LICENSE](LICENSE) をご覧ください。
