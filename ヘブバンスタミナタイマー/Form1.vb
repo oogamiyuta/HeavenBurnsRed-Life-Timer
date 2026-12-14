@@ -1,5 +1,6 @@
 ﻿Imports System.Drawing.Drawing2D
 Imports System.IO
+Imports Microsoft.Win32
 Imports System.Speech.Synthesis ' テキスト読み上げ用
 
 
@@ -20,12 +21,38 @@ Public Class Form1
 
     ' 旧版の保存先候補(実行ファイル横、作業ディレクトリ、旧製品名のインストール先)
     Private Shared Function LegacySaveFilePaths() As String()
-        Return {
+        Dim paths As New List(Of String) From {
             Path.Combine(AppContext.BaseDirectory, SaveFileName),
             Path.Combine(Environment.CurrentDirectory, SaveFileName),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "大狼ユタ", "ヘブバンライフタイマー", SaveFileName)
         }
+        ' 旧版を既定以外のフォルダへインストールしていた場合に備え、
+        ' アンインストール情報に残る旧製品名のInstallLocationも候補に加える
+        For Each hive In {RegistryHive.LocalMachine, RegistryHive.CurrentUser}
+            For Each view In {RegistryView.Registry64, RegistryView.Registry32}
+                Try
+                    Using baseKey = RegistryKey.OpenBaseKey(hive, view),
+                          uninstallKey = baseKey.OpenSubKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
+                        If uninstallKey Is Nothing Then Continue For
+                        For Each subKeyName In uninstallKey.GetSubKeyNames()
+                            Using productKey = uninstallKey.OpenSubKey(subKeyName)
+                                If productKey Is Nothing Then Continue For
+                                If String.Equals(TryCast(productKey.GetValue("DisplayName"), String), "ヘブバンライフタイマー", StringComparison.Ordinal) Then
+                                    Dim installLocation = TryCast(productKey.GetValue("InstallLocation"), String)
+                                    If Not String.IsNullOrWhiteSpace(installLocation) Then
+                                        paths.Add(Path.Combine(installLocation, SaveFileName))
+                                    End If
+                                End If
+                            End Using
+                        Next
+                    End Using
+                Catch
+                    ' レジストリが読めなくても他の候補で移行を試みる
+                End Try
+            Next
+        Next
+        Return paths.ToArray()
     End Function
 
     ' 旧版のtimer_data.csvが実行ファイル横などにあれば%AppData%配下へ移行する
