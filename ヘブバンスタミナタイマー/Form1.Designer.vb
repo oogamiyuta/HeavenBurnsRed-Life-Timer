@@ -38,7 +38,15 @@ Partial Class Form1
         errorcorrection = New Button()
         CheckBox1 = New CheckBox()
         AddDate = New Label()
+        btnConsume = New Button()
+        btnMini = New Button()
+        Label4 = New Label()
+        numTarget = New NumericUpDown()
+        lblReach = New Label()
+        cmbNotify = New ComboBox()
+        chkVoice = New CheckBox()
         CType(Life, ComponentModel.ISupportInitialize).BeginInit()
+        CType(numTarget, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
         ' lblTimer
@@ -193,8 +201,14 @@ Partial Class Form1
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        AutoSize = True
-        ClientSize = New Size(273, 211)
+        ClientSize = New Size(300, 340)
+        Controls.Add(chkVoice)
+        Controls.Add(cmbNotify)
+        Controls.Add(lblReach)
+        Controls.Add(numTarget)
+        Controls.Add(Label4)
+        Controls.Add(btnMini)
+        Controls.Add(btnConsume)
         Controls.Add(AddDate)
         Controls.Add(CheckBox1)
         Controls.Add(errorcorrection)
@@ -210,12 +224,13 @@ Partial Class Form1
         Controls.Add(btnSet)
         Controls.Add(lblTimer)
         Margin = New Padding(4, 3, 4, 3)
-        MaximumSize = New Size(289, 250)
-        MinimumSize = New Size(289, 250)
+        MaximumSize = New Size(316, 379)
+        MinimumSize = New Size(316, 379)
         Name = "Form1"
         Text = "ヘブバンライフタイマー"
         TopMost = True
         CType(Life, ComponentModel.ISupportInitialize).EndInit()
+        CType(numTarget, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -235,5 +250,12 @@ Partial Class Form1
     Friend WithEvents errorcorrection As Button
     Friend WithEvents CheckBox1 As CheckBox
     Friend WithEvents AddDate As Label
+    Friend WithEvents btnConsume As Button
+    Friend WithEvents btnMini As Button
+    Friend WithEvents Label4 As Label
+    Friend WithEvents numTarget As NumericUpDown
+    Friend WithEvents lblReach As Label
+    Friend WithEvents cmbNotify As ComboBox
+    Friend WithEvents chkVoice As CheckBox
 
 End Class
