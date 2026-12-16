@@ -1,4 +1,5 @@
-﻿Imports Microsoft.VisualBasic.ApplicationServices
+﻿Imports System.IO
+Imports Microsoft.VisualBasic.ApplicationServices
 
 Namespace My
     ' The following events are available for MyApplication:
@@ -24,6 +25,50 @@ Namespace My
     ' End Sub
 
     Partial Friend Class MyApplication
+
+        ' --selftest[=出力ファイル] で時刻計算ロジックの自己テストを実行し、
+        ' 結果をファイルと標準出力へ書いて終了する(フォームは開かない)
+        Private Sub MyApplication_Startup(sender As Object, e As StartupEventArgs) Handles Me.Startup
+            Dim outputPath As String = Nothing
+            For Each arg In e.CommandLine
+                If arg = "--selftest" Then
+                    outputPath = "selftest-result.txt"
+                ElseIf arg.StartsWith("--selftest=", StringComparison.Ordinal) Then
+                    outputPath = arg.Substring("--selftest=".Length)
+                End If
+            Next
+            If outputPath Is Nothing Then Return
+
+            Dim failures = Global.ヘブバンライフタイマー.LifeTimerLogic.RunSelfTests()
+            ' My.Settings の既定値が読めることも確認する(保存はしない)
+            Try
+                Dim unused = My.Settings.HasSavedState
+                Dim unused2 = My.Settings.NextRecoveryAt
+                Dim unused3 = My.Settings.TargetLife
+            Catch ex As Exception
+                failures.Add("settings-readable: " & ex.GetType().Name)
+            End Try
+
+            Dim total = Global.ヘブバンライフタイマー.LifeTimerLogic.SelfTestCount + 1
+            Dim lines As New List(Of String)()
+            If failures.Count = 0 Then
+                lines.Add($"SELFTEST PASS {total}/{total}")
+            Else
+                lines.Add($"SELFTEST FAIL {total - failures.Count}/{total}")
+                For Each failure In failures
+                    lines.Add("FAIL: " & failure)
+                Next
+            End If
+            Dim text = String.Join(Environment.NewLine, lines)
+            Try
+                File.WriteAllText(outputPath, text)
+            Catch
+                ' ファイルへ書けなくても標準出力と終了コードで結果を伝える
+            End Try
+            Console.WriteLine(text)
+            Environment.ExitCode = If(failures.Count = 0, 0, 1)
+            e.Cancel = True
+        End Sub
 
     End Class
 End Namespace
